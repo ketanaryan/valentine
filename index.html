@@ -8,7 +8,7 @@
         :root { --primary: #ff4d6d; --dark: #d63384; --light: #ffeef2; }
         body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: var(--light); font-family: 'Segoe UI', sans-serif; overflow: hidden; }
         
-        .container { background: white; padding: 2.5rem; border-radius: 30px; box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2); width: 90%; max-width: 400px; text-align: center; position: relative; min-height: 450px; display: flex; flex-direction: column; justify-content: center; }
+        .container { background: white; padding: 2.5rem; border-radius: 30px; box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2); width: 90%; max-width: 400px; text-align: center; position: relative; min-height: 500px; display: flex; flex-direction: column; justify-content: center; }
         
         .page { display: none; animation: fadeIn 0.5s ease-out; }
         .active { display: block; }
@@ -18,18 +18,19 @@
         h1, h2 { color: var(--dark); margin-bottom: 20px; }
         
         /* Personal Photo Styling */
-        .couple-img { width: 100%; border-radius: 20px; border: 5px solid var(--light); box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .couple-img { width: 100%; border-radius: 20px; border: 5px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 20px; }
 
         /* Buttons */
         .btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 30px; min-height: 60px; position: relative; }
         button { padding: 12px 25px; font-size: 1.1rem; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; background: var(--primary); color: white; }
-        #noBtn { background: #adb5bd; position: absolute; transition: 0.1s; }
+        #noBtn { background: #adb5bd; position: absolute; transition: 0.1s; z-index: 100; }
 
-        /* Slider */
-        .slider { width: 100%; accent-color: var(--primary); margin: 20px 0; }
+        /* Love Slider */
+        .slider-container { margin: 25px 0; background: #fff5f7; padding: 15px; border-radius: 15px; }
+        .slider { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
-        /* Floating Hearts */
-        .heart { position: absolute; animation: float 4s linear infinite; pointer-events: none; }
+        /* Floating Items */
+        .heart { position: absolute; animation: float 4s linear infinite; pointer-events: none; z-index: 1; }
         @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
     </style>
 </head>
@@ -38,53 +39,60 @@
     <div class="container">
         <div class="page active" id="page1">
             <h1>Hey Arpita... ✨</h1>
-            <p>I have a very important question to ask you.</p>
-            <h2>Will you be my Valentine? 💖</h2>
-            <div class="btn-group">
+            <p>I have a very serious question for you.</p>
+            <h2 style="font-size: 1.8rem;">Will you be my Valentine? 💖</h2>
+            <div class="btn-group" id="btnContainer">
                 <button onclick="nextPage(2)">YES! 😍</button>
                 <button id="noBtn">No 🥺</button>
             </div>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #888;">(Hint: You have to click Yes to proceed!)</p>
         </div>
 
         <div class="page" id="page2">
-            <h2>Wait! Before we continue...</h2>
-            <p>How much do you love me, Appii?</p>
-            <input type="range" min="1" max="100" value="50" class="slider" id="loveSlider">
-            <h3 id="loveStatus">50% - Not enough! 😤</h3>
-            <button onclick="checkLove()" id="loveProceed" style="display:none;">Next ❤️</button>
+            <h2>Wait a second! ✋</h2>
+            <p>Before we go further, how much do you love me, Appii?</p>
+            <div class="slider-container">
+                <h3 id="loveStatus">50% - Average? 😭</h3>
+                <input type="range" min="1" max="100" value="50" class="slider" id="loveSlider">
+            </div>
+            <button onclick="nextPage(3)" id="loveProceed" style="display:none;">Next ❤️</button>
         </div>
 
         <div class="page" id="page3">
             <h2>Look how cute we are! 🥹</h2>
-            <img src="https://i.ibb.co/C3m09q6y/image.png" class="couple-img" alt="Us">
+            <img src="couple.png.jpeg" class="couple-img" alt="Our Best Memory">
             <p>You're my favorite person, Pankudiii. 🌸</p>
             <button onclick="nextPage(4)">Next ✨</button>
         </div>
 
         <div class="page" id="page4">
-            <h2>My Favorite Names...</h2>
-            <ul style="list-style: none; padding: 0; font-size: 1.4rem; color: var(--dark); line-height: 2;">
-                <li>🥐 Vadapavv</li>
-                <li>👧 Choti Bachii</li>
-                <li>🌸 Pankudiii</li>
-                <li>❤️ Appii</li>
-            </ul>
-            <p>I love every version of you.</p>
-            <button onclick="nextPage(5)">One last thing... 💌</button>
+            <h2>I love all of you...</h2>
+            <div style="font-size: 1.3rem; color: var(--dark); line-height: 2; margin: 20px 0;">
+                <div>🥐 Vadapavv</div>
+                <div>👧 Choti Bachii</div>
+                <div>🌸 Pankudiii</div>
+                <div>❤️ Appii</div>
+            </div>
+            <p>Click the Vadapav for a surprise!</p>
+            <button onclick="addVP()" style="background: #ffb703;">Give Vadapav 🥐</button>
+            <p>Vadapavs promised: <span id="vpCount">0</span></p>
+            <button onclick="nextPage(5)" style="margin-top: 15px; display: block; width: 100%;">Final Message 💌</button>
         </div>
 
         <div class="page" id="page5">
             <h2>My Dearest Arpita ❤️</h2>
-            <div style="text-align: left; background: #fff5f7; padding: 15px; border-radius: 15px; border: 1px dashed var(--primary); font-size: 0.95rem;">
-                Every day with you is a blessing. From calling you <b>Vadapavv</b> to protecting my <b>Choti Bachii</b>, you are my world. I can't wait to make more memories with you. 
+            <div style="text-align: left; background: #fff5f7; padding: 20px; border-radius: 15px; border: 1px dashed var(--primary); font-size: 0.95rem; line-height: 1.6;">
+                Every moment with you is special. Whether you're being a <b>Choti Bachii</b> or demanding <b>Vadapavs</b>, I wouldn't change a thing. <br><br>
+                I owe you exactly <b id="finalVP">0</b> Vadapavs now! I can't wait to spend Valentine's with you.
                 <br><br>
-                Happy Valentine's Day, My Love! 🌹
+                <b>I love you forever! 🌹</b>
             </div>
-            <p style="margin-top: 20px;">I Love You! Forever & Always.</p>
+            <p style="margin-top: 15px;">Happy Valentine's Day!</p>
         </div>
     </div>
 
     <script>
+        let vpScore = 0;
         const noBtn = document.getElementById('noBtn');
         const slider = document.getElementById('loveSlider');
         const loveStatus = document.getElementById('loveStatus');
@@ -94,41 +102,47 @@
         function nextPage(num) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById('page' + num).classList.add('active');
+            if(num === 5) document.getElementById('finalVP').innerText = vpScore;
         }
 
         // Runaway Button logic
         noBtn.addEventListener('mouseover', () => {
-            const x = Math.random() * (window.innerWidth - 100);
-            const y = Math.random() * (window.innerHeight - 50);
-            noBtn.style.left = `${x}px`;
-            noBtn.style.top = `${y}px`;
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            noBtn.style.left = Math.random() * maxX + 'px';
+            noBtn.style.top = Math.random() * maxY + 'px';
         });
 
         // Love Meter logic
         slider.oninput = function() {
             let val = this.value;
-            if(val < 30) loveStatus.innerText = val + "% - Are you serious? 😭";
-            else if(val < 80) loveStatus.innerText = val + "% - More! More! 😏";
+            if(val < 30) loveStatus.innerText = val + "% - Seriously? 😭";
+            else if(val < 85) loveStatus.innerText = val + "% - Getting warmer... 😏";
             else {
                 loveStatus.innerText = val + "% - THAT'S MY GIRL! ❤️";
                 loveProceed.style.display = 'inline-block';
             }
         };
 
-        function checkLove() { nextPage(3); }
+        // Vadapav logic
+        function addVP() {
+            vpScore++;
+            document.getElementById('vpCount').innerText = vpScore;
+            spawnItem('🥐');
+        }
 
-        // Floating Hearts
-        function spawnHeart() {
+        // Floating Animations
+        function spawnItem(symbol) {
             const h = document.createElement('div');
             h.classList.add('heart');
-            h.innerHTML = '❤️';
+            h.innerHTML = symbol;
             h.style.left = Math.random() * 100 + 'vw';
-            h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            h.style.fontSize = (Math.random() * 20 + 20) + 'px';
             h.style.animationDuration = (Math.random() * 2 + 2) + 's';
             document.body.appendChild(h);
             setTimeout(() => h.remove(), 4000);
         }
-        setInterval(spawnHeart, 400);
+        setInterval(() => spawnItem('❤️'), 500);
     </script>
 </body>
 </html>
